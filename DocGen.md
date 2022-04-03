@@ -7,7 +7,7 @@ To create a generic HTML tag we can use the tags name as a function passing its 
 ```js
 g.h1('Hello World', {
     style: { textAlign:'center' }
-}) // Compiles to <h1 style="text-align:center;" >Hello World</h1>
+}) // Compiles to <h1 style="text-align:center;">Hello World</h1>
 ```
 
 ## DocGen Function Parameters
