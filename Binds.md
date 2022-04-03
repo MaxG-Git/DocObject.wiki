@@ -8,7 +8,7 @@ Binds allow for adding custom functionality to HTML elements and is the core for
 
 ```js
 function(values, attributes, children){
-     return '<div> HTML Like Value </div>'
+     return '<div> HTML Like Value </div>';
 }
 ```
 
