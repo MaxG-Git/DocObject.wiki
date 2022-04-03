@@ -6,7 +6,7 @@ Binds allow for adding custom functionality to HTML elements and is the core for
 A Bind's `host tag` will run its designated `bind function` each time it's parent DocObject value is updated and re-render.
 
 * A [Bind Function](https://github.com/MaxG-Git/DocObject/wiki/Binds#bind-function) defined in the `binds` object when instantiating a DocObject.
-* A host tag in the desired location of the bind (where to render this bind)
+* A [Host Tag](https://github.com/MaxG-Git/DocObject/wiki/Binds#host-tag) in the desired location of the bind (where to render this bind)
 
 ## Bind Function
 
