@@ -11,12 +11,16 @@ A Bind's `host tag` will run its designated `bind function` each time it's paren
 ## Bind Function
 
  A Bind function is a normal JavaScript function that...
+Takes the following three parameters in their respective order:
 
-* Takes the following three parameters in their respective order:
-  * `values` : The current values of the DocObject
-  * `attrs` : A object containing the attributes of the `host tag`
-  * `children` : An array of the child nodes within the `host tag` *This can be interpolated into a string and will convert to html automatically*
-* Returns **One** the following:
+| Name| Description |
+| --- | --- |
+| `values` : *object* | The current values of the DocObject |
+| `attrs` : *object* | A object containing the attributes of the `host tag` |
+| `children` : *Array\<Node\>* | An array of the child nodes within the `host tag` *This can be interpolated into a string and will convert to html automatically* |
+
+Returns **One** the following:
+
   * An HTML string to be bound to the `host tag`
   * An HTMLElement (DOM) to be bound to the `host tag`
   * A one dimensional array containing HTML strings and/or HTMLElements to be bound **inside** the `host tag` ***Can only be used with the** `d-bind-in` host tag.
