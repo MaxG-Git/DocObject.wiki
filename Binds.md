@@ -6,6 +6,14 @@ Binds allow for adding custom functionality to HTML elements and is the core for
 * A [Bind Function](https://github.com/MaxG-Git/DocObject/wiki/Binds#bind-function) defined in the `binds` object when instantiating a DocObject.
 * A [Host Tag](https://github.com/MaxG-Git/DocObject/wiki/Binds#host-tag) in the desired location of the bind (where to render this bind)
 
+```js
+function(values, attributes, children){
+     return '<div> HTML Like Value </div>'
+}
+```
+
+
+<br>
 
 ## Bind Function
 
@@ -34,6 +42,7 @@ var docObj = $(rootElement).DocObject({
     //...other options
 })
 ```
+<br>
 
 ## Host Tag
 
@@ -60,6 +69,7 @@ The following examples shows all three implementations of a host tag:
 <span d-bind-in="helloWorld">
 </span>
 ```
+<br>
 
 ## Combining Bind Functions and Host Tags
 
