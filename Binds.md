@@ -1,14 +1,14 @@
 
-## What is a bind?
+# What is a bind?
 
-Binds allow for adding custom functionality to HTML elements and is the core for managing DOM updates using DocObject. 
-
-A Bind's `host tag` will run its designated `bind function` each time it's parent DocObject value is updated and re-render.
+Binds allow for adding custom functionality to HTML elements and is the core for managing DOM updates using DocObject. A Bind's `host tag` will run its designated `bind function` each time it's parent DocObject value is updated and re-render.
 
 * A [Bind Function](https://github.com/MaxG-Git/DocObject/wiki/Binds#bind-function) defined in the `binds` object when instantiating a DocObject.
 * A [Host Tag](https://github.com/MaxG-Git/DocObject/wiki/Binds#host-tag) in the desired location of the bind (where to render this bind)
 
-## Bind Function
+---
+
+# Bind Function
 
  A Bind function is a normal JavaScript function that...
 Takes the following three parameters in their respective order:
@@ -93,4 +93,16 @@ Compiles too...
         Hello <h1>Beautiful</h1> World
     </div>
 </body>
+```
+
+## Binding DocObject's Root Element
+
+You may bind DocObjects root element by including a bind to the `this` keyword
+
+```js
+ var doc = Doc.obj(document.body, {
+        binds : {
+            this : () => '<h1>Hello World</h1>', 
+        },
+    });
 ```
