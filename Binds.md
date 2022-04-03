@@ -8,7 +8,7 @@ Their are currently many ways to define a bind depending on the unique scenario,
 * A **Bind Function** defined in the `binds` object when instantiating a DocObject.
 * A host tag in the desired location of the bind (where to render this bind)
 
-#### Bind Function
+## Bind Function
 
  A Bind function is a normal JavaScript function that...
 
@@ -32,7 +32,7 @@ var docObj = $(rootElement).DocObject({
 })
 ```
 
-#### Host Tag
+## Host Tag
 
 The host tag is an HTML tag that is designated to a bind function. A host tag can be defined in the following three ways:
 
@@ -58,7 +58,7 @@ The following examples shows all three implementations of a host tag:
 </span>
 ```
 
-#### Combining Bind Functions and Host Tags
+## Combining Bind Functions and Host Tags
 
 In the previous example we saw the definition of a host tag and its respective bind function. We can better visualize this by combing the two. In this combined example we will define the bind function outside of the DocObject instantiation and pass it in as a variable.
 
