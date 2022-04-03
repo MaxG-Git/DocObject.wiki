@@ -32,7 +32,7 @@ var docObj = $(rootElement).DocObject({
     binds:{
         helloWorld : (values, attrs, children) => `<div> Hello ${children} World </div>`,
     }
-    ...other options
+    //...other options
 })
 ```
 
