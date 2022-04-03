@@ -30,10 +30,8 @@ var doc = $(document.body).DocObject({
 Using binds function as curried function
  ```js
 var doc = $(document.body).DocObject({
-    binds: (g) => {
-        return {
-            this: HelloWorld
-        }
+    binds: {
+        this: HelloWorld
     }
 })
 const HelloWorld = (values, attrs, children) => g => g.h1('Hello')
