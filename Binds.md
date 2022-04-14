@@ -1,23 +1,123 @@
 
-## What is a bind?
-
 Binds allow for adding custom functionality to HTML elements and is the core for managing DOM updates using DocObject. A Bind's `host tag` will run its designated `bind function` each time it's parent DocObject value is updated and re-render.
 
 * A [Bind Function](https://github.com/MaxG-Git/DocObject/wiki/Binds#bind-function) defined in the `binds` object when instantiating a DocObject.
 * A [Host Tag](https://github.com/MaxG-Git/DocObject/wiki/Binds#host-tag) in the desired location of the bind (where to render this bind)
 
+```js
+ const bindFunction = (
+     values, // Values Object 
+     attrs,  //Attributes Objects
+     children //Child Node Array
+     ) => function(g) { //Curried function gets DocGen (Optional)
+    return g.h1('Hello World'); //Return Node/Node List, HTML String
+}
+```
+
 <br>
 
 ## Bind Function
 
- A Bind function is a normal JavaScript function that...
-Takes the following three parameters in their respective order:
+Bind functions are functions that output html and update based on a DocObject's value state. Any time a DocObject's values are updated all binds within the DocObject's scope will rebind.
 
-| Name| Description |
-| --- | --- |
-| `values` : *object* | The current values of the DocObject |
-| `attrs` : *object* | A object containing the attributes of the `host tag` |
-| `children` : *Array\<Node\>* | An array of the child nodes within the `host tag` *This can be interpolated into a string and will convert to html automatically* |
+
+### Arguments
+- [values](https://github.com/MaxG-Git/DocObject/wiki/Binds#values)
+- [attrs](https://github.com/MaxG-Git/DocObject/wiki/Binds#attrs)
+- [children](https://github.com/MaxG-Git/DocObject/wiki/Binds#children)
+
+
+### values  : *object*
+The current values of the DocObject
+
+```js
+var obj = $(document.body).DocObject({
+    values : {
+        count: 1
+    }
+    binds:{
+        currentCount: ({ count } , attrs, children) => `<h1> ${count} </h1>` 
+        // Will render to: <h1 d-bind="currentCount"> 1 </h1>
+    }
+})
+```
+> The Above example will re-bind anytime that `obj.values.count` is updated.
+
+
+<br/>
+
+### attrs : *object*
+A object containing the attributes of the `host tag`
+
+```html
+<body>
+    <d-bind to="echoAttr" message="Hello World" > </d-bind>
+</body>
+```
+
+```js
+var obj = $(document.body).DocObject({
+    binds : {
+        echoAttr: (values , { message }, children) => `<h1> ${message} </h1>` 
+        // Will render to: <h1 d-bind="currentCount"> Hello World </h1>
+    }
+})
+```
+> You may pass "Non-Primitive" types (objects, arrays, etc.) as attrs using the DocObject's DocGen. See DocGen attributes [here](https://github.com/MaxG-Git/DocObject/wiki/DocGen#attrs) for more details
+
+<br/>
+
+### children : *Array\<Node\> | JQuery\<ChildNode[]\>*
+An array of the child nodes or jQuery Object within the `host tag` *This can be interpolated into a string and will convert to html automatically*
+
+The type of this argument will depend on the `isQuery` setting set during the construction of the DocObject instance. This can be manually set in the options of the DocObject and is set to `false` when using the `Doc.obj` method for construction and versly set to `true` when using the `$().DocObject()` method for construction,
+
+
+
+
+```html
+<body>
+    <d-bind to="helloWorld">
+        <strong>Beautiful</strong>
+    </d-bind>
+</body>
+```
+
+```js
+// With jQuery Mode
+var obj = $(document.body).DocObject({
+    binds :  {
+        helloWorld: (values, attrs, children) => {
+            // children is a jQuery Object 
+            return `<div> Hello ${children} World </div>`;
+        }
+    }
+});
+
+// Without jQuery Mode
+var obj = Doc.obj(document.body, {
+    binds :  {
+        helloWorld: (values, attrs, children) => {
+            // children is a Array of Nodes
+            return `<div> Hello ${children} World </div>`;
+        }
+    }
+});
+
+```
+Compiles too...
+
+```html
+<body>
+    <div d-bind="helloWorld">
+        Hello <strong>Beautiful</strong> World
+    </div>
+</body>
+```
+<br>
+
+
+### return value
 
 Returns **One** the following:
 
@@ -27,42 +127,78 @@ Returns **One** the following:
 
 In the following snippet we can see the definition of a Bind Function
 
-```js
-var docObj = $(rootElement).DocObject({
-    binds:{
-        helloWorld : (values, attrs, children) => `<div> Hello ${children} World </div>`,
-    }
-    //...other options
-})
-```
+
 <br>
 
 ## Host Tag
 
-The host tag is an HTML tag that is designated to a bind function. A host tag can be defined in the following three ways:
+The host tag is an HTML tag that is designated to a bind function. A host tag can be defined in the following ways:
+- d-bind Tag
+- d-bind Attribute
+- d-bind-in Attribute
+- DocGen Method *Allows for non primitive attributes*
 
-1. Using the shipped `d-bind` tag and setting a `to` attribute to the respective bind function
-2. Using any HTML tag and setting the `d-bind` attribute to the respective bind function
-3. Using any HTML tag and setting the `d-bind-in` attribute to the respective bind function
+<br>
 
-> Unlike `d-bind` host tags which completely replaces the host tag upon render, the `d-bind-in` host tag inserts the bind inside the host tag. 
+### d-bind Tag
+The shipped `d-bind` tag and setting a `to` attribute to the respective bind function. The bind function must return a single node.
+```html
+ <d-bind to="helloWorld"></d-bind> <!-- Tag Will be replaced by Bind  -->
+```
 
-The following examples shows all three implementations of a host tag:
+<br>
+
+### d-bind Attribute
+Any HTML tag and setting the `d-bind` attribute to the respective bind function. The bind function must return a single node.
+```html
+<span d-bind="helloWorld"></span>  <!-- Tag Will be replaced by Bind  -->
+```
+
+<br>
+
+### d-bind-in Attribute
+Aay HTML tag and setting the `d-bind-in` attribute to the respective bind function. The bind function can return a single node or an array of nodes.
+```html
+<div d-bind-in="helloWorld">
+    <!-- Node or NodeList Will be placed inside tag  -->
+</div>  
+```
+
+> Unlike `d-bind` host tags which completely replaces the host tag upon render, the `d-bind-in` host tag inserts the bind inside the host tag.
+
+<br>
+
+### DocGen
+Using the DocObject's associated [DocGen](/MaxG-Git/DocObject/wiki/DocGen) instance we can access the bind directly using the binds name. The DocObject's associated [DocGen](/MaxG-Git/DocObject/wiki/DocGen) can be accessed through [curried notation](https://medium.com/javascript-scene/curry-and-function-composition-2c208d774983)
 
 ```html
-<!-- 1 (d-bind tag) Binding tag to helloWorld bind function -->
-<d-bind to="helloWorld">
-</d-bind>
-
-<!-- 2 (d-bind tag) Binding tag to helloWorld bind function -->
-<span d-bind="helloWorld">
-</span>
-
-<!-- 3 (d-bind-in tag) Binding inside tag to helloWorld bind function -->
-<span d-bind-in="helloWorld">
-</span>
+<body>
+   <d-bind to="bindFunctionA"></>
+</body>
 ```
+```js
+var obj = $(document.body).DocObject({
+    binds : {
+        bindFunctionA: (values, attrs, children) = g => {
+            return g.bindFunctionB() //Returns: <h1>From B</h1>
+        },
+        bindFunctionB: (values, attrs, children) = g => {
+            return '<h1>From B</h1>';
+        },
+    }
+});
+```
+
+Compiles too...
+
+```html
+<body>
+   <h1 d-bind="bindFunctionA">From B</h1>
+</body>
+```
+
 <br>
+
 
 ## Combining Bind Functions and Host Tags
 
@@ -80,7 +216,7 @@ function helloWorld (values, attrs, children) {
 }
 
 var docObj = $(document.body).DocObject({
-    binds:{
+    binds : {
         helloWorld
     }
 })
@@ -97,14 +233,27 @@ Compiles too...
 </body>
 ```
 
+<br>
+
 ## Binding DocObject's Root Element
 
-You may bind DocObjects root element by including a bind to the `this` keyword
-
+You may bind DocObjects root element by including a bind to the `this` keyword. This acts as a `d-bind-in` Tag and inserts the bind within the root element itself.
+```html
+<body>
+</body>
+```
 ```js
  var doc = Doc.obj(document.body, {
         binds : {
             this : () => '<h1>Hello World</h1>', 
         },
     });
+```
+
+Compiles too...
+
+```html
+<body>
+   <h1>Hello World</h1>
+</body>
 ```
