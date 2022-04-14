@@ -5,7 +5,9 @@
   </a>
 
   <h3 align="center">DocObject</h3>
-
+    <br />
+    <a href="https://github.com/othneildrew/Best-README-Template"><strong>Explore the docs »</strong></a>
+    <br />
   <p align="center">
     A Lightweight jQuery Plugin to structure page updates
     <br />
@@ -104,3 +106,6 @@ var obj = Doc.obj(document.body, {
     removeOnload: false //Removes onLoad event to run render/binds on document load
 });
 ```
+
+## Credits
+- [Best-README-Template](https://github.com/othneildrew/Best-README-Template)
