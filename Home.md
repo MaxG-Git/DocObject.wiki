@@ -6,7 +6,7 @@
 
   <h3 align="center">DocObject</h3>
     <br />
-    <a href="https://github.com/othneildrew/Best-README-Template"><strong>Explore the docs »</strong></a>
+    <a href="#"><strong>Explore the docs »</strong></a>
     <br />
   <p align="center">
     A Lightweight jQuery Plugin to structure page updates
