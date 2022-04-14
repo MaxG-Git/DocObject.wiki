@@ -22,7 +22,7 @@ Bind functions are functions that output html and update based on a DocObject's 
 
 
 ### Arguments
-- [values](https://github.com/MaxG-Git/DocObject/wiki/Binds#values--object)
+- [values](https://github.com/MaxG-Git/DocObject/wiki/Binds#values---object)
 - [attrs](https://github.com/MaxG-Git/DocObject/wiki/Binds#attrs--object)
 - [children](https://github.com/MaxG-Git/DocObject/wiki/Binds#children--arraynode--jquerychildnode)
 
