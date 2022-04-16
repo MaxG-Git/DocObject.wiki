@@ -204,7 +204,7 @@ var obj = $(document.body).DocObject({
 });
 ```
 
-Renders too...
+Will render to...
 
 ```html
 <body>
@@ -238,7 +238,7 @@ var obj = $(document.body).DocObject({
 </script>
 ```
 
-Renders too...
+Will render to...
 
 ```html
 <body>
@@ -265,7 +265,7 @@ You may bind DocObjects root element by including a bind to the `this` keyword. 
     });
 ```
 
-Renders too...
+Will render to...
 
 ```html
 <body>
