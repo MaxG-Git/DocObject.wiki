@@ -75,7 +75,7 @@ var obj = $(document.body).DocObject({
 Will render to...
 
 ```html
-<h1 d-bind="currentCount">Hello World</h1>
+<h1 d-bind="echoAttr">Hello World</h1>
 ```
 
 > You may pass "Non-Primitive" types (objects, arrays, etc.) as attrs using the DocObject's DocGen. See DocGen attributes [here](https://github.com/MaxG-Git/DocObject/wiki/DocGen#attrs) for more details
