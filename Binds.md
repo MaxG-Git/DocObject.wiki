@@ -36,11 +36,20 @@ var obj = $(document.body).DocObject({
         count: 1
     }
     binds:{
-        currentCount: ({ count } , attrs, children) => `<h1> ${count} </h1>` 
-        // Will render to: <h1 d-bind="currentCount"> 1 </h1>
+        currentCount: (values , attrs, children) => {
+            const { count } = values;
+            return `<h1>${count}</h1>`;
+        }
     }
 })
 ```
+
+Will render to...
+
+```html
+<h1 d-bind="currentCount">1</h1>
+```
+
 > The Above example will re-bind anytime that `obj.values.count` is updated.
 
 
@@ -51,18 +60,24 @@ A object containing the attributes of the `host tag`
 
 ```html
 <body>
-    <d-bind to="echoAttr" message="Hello World" > </d-bind>
+    <d-bind to="echoAttr" message="Hello World"></d-bind>
 </body>
 ```
 
 ```js
 var obj = $(document.body).DocObject({
     binds : {
-        echoAttr: (values , { message }, children) => `<h1> ${message} </h1>` 
-        // Will render to: <h1 d-bind="currentCount"> Hello World </h1>
+        echoAttr: (values , { message }, children) => `<h1>${message}</h1>` 
     }
 })
 ```
+
+Will render to...
+
+```html
+<h1 d-bind="currentCount">Hello World</h1>
+```
+
 > You may pass "Non-Primitive" types (objects, arrays, etc.) as attrs using the DocObject's DocGen. See DocGen attributes [here](https://github.com/MaxG-Git/DocObject/wiki/DocGen#attrs) for more details
 
 <br/>
@@ -70,8 +85,9 @@ var obj = $(document.body).DocObject({
 ### children : *Array\<Node\> | JQuery\<ChildNode[]\>*
 An array of the child nodes or jQuery Object within the `host tag` *This can be interpolated into a string and will convert to html automatically*
 
-The type of this argument will depend on the `isQuery` setting set during the construction of the DocObject instance. This can be manually set in the options of the DocObject and is set to `false` when using the `Doc.obj` method for construction and versly set to `true` when using the `$().DocObject()` method for construction,
+The type of this argument will depend on the `isQuery` setting set during the construction of the DocObject instance. This can be manually set in the options of the DocObject.
 
+> `isJQuery` is set to `false` when using the `Doc.obj` method for construction and versly set to `true` when using the `$().DocObject()` method for construction.
 
 
 
@@ -105,7 +121,8 @@ var obj = Doc.obj(document.body, {
 });
 
 ```
-Compiles too...
+
+Will render to...
 
 ```html
 <body>
@@ -114,50 +131,48 @@ Compiles too...
     </div>
 </body>
 ```
-<br>
 
+<br>
 
 ### return value
 
 Returns **One** the following:
 
-  * An HTML string to be bound to the `host tag`
-  * An HTMLElement (DOM) to be bound to the `host tag`
-  * A one dimensional array containing HTML strings and/or HTMLElements to be bound **inside** the `host tag` ***Can only be used with the** `d-bind-in` host tag.
-
-In the following snippet we can see the definition of a Bind Function
-
+* An HTML string to be bound to the `host tag`
+* An HTMLElement (DOM) to be bound to the `host tag`
+* A one dimensional array containing HTML strings and/or HTMLElements to be bound **inside** the `host tag` ***Can only be used with the** `d-bind-in` host tag.
 
 <br>
 
 ## Host Tag
 
 The host tag is an HTML tag that is designated to a bind function. A host tag can be defined in the following ways:
-- d-bind Tag
-- d-bind Attribute
-- d-bind-in Attribute
-- DocGen Method *Allows for non primitive attributes*
+
+* [d-bind Tag](https://github.com/MaxG-Git/DocObject/wiki/Binds#d-bind-tag)
+* [d-bind Attribute](https://github.com/MaxG-Git/DocObject/wiki/Binds#d-bind-attribute)
+* [d-bind-in Attribute](https://github.com/MaxG-Git/DocObject/wiki/Binds#d-bind-in-attribute)
+* [DocGen Method *(Allows for non primitive attributes)*](https://github.com/MaxG-Git/DocObject/wiki/Binds#docgen)
 
 <br>
 
 ### d-bind Tag
-The shipped `d-bind` tag and setting a `to` attribute to the respective bind function. The bind function must return a single node.
+To use the shipped `d-bind` tag, set a `to` attribute with a value of the respective bind function. The bind function must return a single node. The returned node will replace the `host tag`.
 ```html
- <d-bind to="helloWorld"></d-bind> <!-- Tag Will be replaced by Bind  -->
+ <d-bind to="helloWorld"></d-bind> <!-- Tag Will be replaced by Bind -->
 ```
 
 <br>
 
 ### d-bind Attribute
-Any HTML tag and setting the `d-bind` attribute to the respective bind function. The bind function must return a single node.
+To use the `d-bind` attribute, add the `d-bind` attribute with a value of the respective bind function. The bind function must return a single node. The returned node will replace the `host tag`.
 ```html
-<span d-bind="helloWorld"></span>  <!-- Tag Will be replaced by Bind  -->
+<span d-bind="helloWorld"></span> <!-- Tag Will be replaced by Bind -->
 ```
 
 <br>
 
 ### d-bind-in Attribute
-Aay HTML tag and setting the `d-bind-in` attribute to the respective bind function. The bind function can return a single node or an array of nodes.
+To use the `d-bind-in` attribute, add the `d-bind-in` attribute with a value of the respective bind function. The bind function can return a single node **or an array of nodes.** The returned node(s) will be placed inside `host tag`.
 ```html
 <div d-bind-in="helloWorld">
     <!-- Node or NodeList Will be placed inside tag  -->
@@ -173,16 +188,16 @@ Using the DocObject's associated [DocGen](/MaxG-Git/DocObject/wiki/DocGen) insta
 
 ```html
 <body>
-   <d-bind to="bindFunctionA"></>
+   <d-bind to="bindFunctionA"><d-bind/>
 </body>
 ```
 ```js
 var obj = $(document.body).DocObject({
     binds : {
-        bindFunctionA: (values, attrs, children) = g => {
+        bindFunctionA: (values, attrs, children) => g => {
             return g.bindFunctionB() //Returns: <h1>From B</h1>
         },
-        bindFunctionB: (values, attrs, children) = g => {
+        bindFunctionB: (values, attrs, children) => g => {
             return '<h1>From B</h1>';
         },
     }
@@ -215,7 +230,7 @@ function helloWorld (values, attrs, children) {
     return `<div> Hello ${children} World </div>`;
 }
 
-var docObj = $(document.body).DocObject({
+var obj = $(document.body).DocObject({
     binds : {
         helloWorld
     }
@@ -243,8 +258,8 @@ You may bind DocObjects root element by including a bind to the `this` keyword. 
 </body>
 ```
 ```js
- var doc = Doc.obj(document.body, {
-        binds : {
+ var obj = Doc.obj(document.body, {
+        binds: {
             this : () => '<h1>Hello World</h1>', 
         },
     });
