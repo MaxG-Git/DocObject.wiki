@@ -1,6 +1,8 @@
 
 > ⚠ This page is currently in development
+### Docobject.elents  : *object<string, selector>*
 
+<br/>
 DocObject's elements aims to make it easier to reference the DOM Elements that may change depending on state. 
 
 The elements option allows you to assign keys to specific jQuery selectors to be re-used within the page. The elements object will correspond the the created DocObjects's `.elements` property.

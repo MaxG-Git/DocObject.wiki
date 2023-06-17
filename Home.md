@@ -15,7 +15,7 @@
 </div>
 
 <!-- ABOUT -->
-## What is DocObject
+## What is DocObject ❓
 
 DocObject is a simple Script/jQuery Plugin that aims to help structure page updates/injections. DocObject is designed to fit into existing websites as well as new projects. DocObject can be used to manage a single element up to an entire document.
 
@@ -25,19 +25,20 @@ DocObject comes with **plug-and-play jQuery support** but also **may be used wit
 
 <br />
 
-## Documentation
+## Documentation 📚
 - [Binds](https://github.com/MaxG-Git/DocObject/wiki/Binds) - DocObject's core for managing DOM updates
+- [Values](https://github.com/MaxG-Git/DocObject/wiki/Values) - DocObject's state (*Documentation In Progress*)
+- [Elements](https://github.com/MaxG-Git/DocObject/wiki/Elements) - DocObject's query selector helper (*Documentation In Progress*)
 - [DocGen](https://github.com/MaxG-Git/DocObject/wiki/DocGen) - DocObject's Bundled HTML Generator
-- Values - *Documentation In Progress*
-- Render *Documentation In Progress*
-- [Elements](https://github.com/MaxG-Git/DocObject/wiki/Elements) - *Documentation In Progress*
 
 
 
 <br />
 
 <!-- GETTING STARTED -->
-## Quick Start
+## Quick Start ⚡
+
+You can check out [this Codepen](https://codepen.io/_maxg/pen/poQyLKb?editors=1010) to play around with DocObject
 
 When using DocObject with jQuery, ensure to load jQuery before loading DocObject.
 
@@ -49,12 +50,6 @@ When using DocObject with jQuery, ensure to load jQuery before loading DocObject
 ```
 
 
-DocObject ships with the global variable `Doc`. The `Doc` variable is how we can access DocObject Functions.
-To get started we can first look at the `.obj` function which generates a DocObject and attaches it to the `root` Dom Object.
-
-We may achieve the same result by using the `$.DocObject` function added to jQuery by DocObject
-
-<br />
 
 ##### DocObject No jQuery
 
@@ -63,10 +58,8 @@ var obj = Doc.obj(document.body, {
     values: {
         message: 'Hello World!',
     },
-    binds : (g) => {
-        return {
-            this : ({message}) => g.h1(message), 
-        }
+    binds : {
+        this : ({message}) => g => g.h1(message), 
     },
 });
 ```
@@ -78,17 +71,20 @@ var obj = $(document.body).DocObject({
     values: {
         message: 'Hello World!',
     },
-    binds : (g) => {
-        return {
-            this : ({message}) => g.h1(message),
-        }
+    binds : {
+        this : ({message}) => g => g.h1(message), 
     },
 });
 ```
 
+DocObject ships with the global variable `Doc`. The `Doc` variable is how we can access DocObject Functions.
+To get started we can first look at the `.obj` function which generates a DocObject and attaches it to the `root` Dom Object.
+
+We may achieve the same result by using the `$.DocObject` function added to jQuery by DocObject
+
 <br />
 
-## Overview
+## Overview 📜
 The following we can see a DocObject instance with all options available set to their respective default values when no option is provided. For more in depth description of each option view the [Documentation](https://github.com/MaxG-Git/DocObject#documentation) Section.
 ```js
 var obj = Doc.obj(document.body, {
@@ -107,5 +103,5 @@ var obj = Doc.obj(document.body, {
 });
 ```
 
-## Credits
+## Credits 🌟
 - [Best-README-Template](https://github.com/othneildrew/Best-README-Template)

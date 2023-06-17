@@ -1,4 +1,8 @@
 
+
+### Docobject.bind  : *object<string, DocObjectBindFunction>*
+
+<br/>
 Binds allow for adding custom functionality to HTML elements and is the core for managing DOM updates using DocObject. A Bind's `host tag` will run its designated `bind function` each time it's parent DocObject value is updated and re-render.
 
 * A [Bind Function](https://github.com/MaxG-Git/DocObject/wiki/Binds#bind-function) defined in the `binds` object when instantiating a DocObject.
@@ -16,7 +20,7 @@ Binds allow for adding custom functionality to HTML elements and is the core for
 
 <br>
 
-## Bind Function
+## Bind Function - *DocObjectBindFunction*
 
 Bind functions are functions that output html and update based on a DocObject's value state. Any time a DocObject's values are updated all binds within the DocObject's scope will rebind.
 
